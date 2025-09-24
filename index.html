@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Uniform permit — verification</title>
+<style>
+  :root{
+    --page-width:820px;
+    --label-font: Georgia, "Times New Roman", serif;
+    --value-font: Arial, sans-serif;
+    --label-size: 30px;       /* big left labels like screenshot */
+    --value-size: 14px;       /* small right values */
+  }
+
+  /* page base */
+  html,body { height:100%; }
+  body{
+    margin:0;
+    padding:18px;
+    display:flex;
+    justify-content:center;
+    background:#fff;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{
+    width:100%;
+    max-width:var(--page-width);
+    color:#000;
+    box-sizing:border-box;
+  }
+
+  /* small top row with print button */
+  .top-row{
+    display:flex;
+    justify-content:flex-start;
+    gap:10px;
+    margin-bottom:6px;
+  }
+  .print-btn{
+    border:1px solid #ccc;
+    background:#f2f2f2;
+    padding:6px 9px;
+    font-size:13px;
+    cursor:pointer;
+  }
+
+  /* header area (logo area optional) */
+  .header{
+    display:flex;
+    align-items:center;
+    gap:20px;
+    border-bottom:1px solid #000;
+    padding-bottom:10px;
+    margin-bottom:12px;
+  }
+  .logo-box{ width:80px; height:80px; display:block; }
+  .titles{
+    font-weight:700;
+  }
+  .titles .line1{ font-family:var(--label-font); font-size:16px; }
+  .titles .line2{ font-family:var(--label-font); font-size:15px; margin-top:4px; }
+  .titles .small{ font-size:13px; margin-top:6px; font-weight:700; }
+
+  /* layout: two columns — left huge stacked labels + photo, right small values aligned vertically */
+  .main{
+    display:grid;
+    grid-template-columns: 52% 48%;
+    gap:18px;
+    align-items:start;
+  }
+
+  /* left column */
+  .left{
+    position:relative;
+    min-height:240px;
+  }
+  .photo{
+    position:absolute;
+    left:0;
+    top:0;
+    width:120px;
+    height:150px;
+    border:1px solid #000;
+    overflow:hidden;
+    background:#fff;
+  }
+  .photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+  .labels{
+    margin-left:140px; /* leave room for photo */
+  }
+  .label{
+    font-family:var(--label-font);
+    font-size:var(--label-size);
+    line-height:0.95;
+    margin:10px 0;
+    font-weight:700;
+  }
+
+  /* right column: values */
+  .right{
+    font-family:var(--value-font);
+    font-size:var(--value-size);
+    line-height:1.8;
+    color:#111;
+  }
+
+  /* Right column rows match left label order. we keep spacing similar to screenshot */
+  .right .val { margin:12px 0; text-align:right; padding-right:6px; }
+
+  /* footer note block */
+  .footer{
+    margin-top:18px;
+    border-top:1px solid #000;
+    padding-top:12px;
+    font-weight:700;
+    font-size:15px;
+    text-align:center;
+    font-family:var(--label-font);
+    line-height:1.3;
+  }
+
+  /* print hide button */
+  @media print{
+    .print-btn{ display:none; }
+  }
+
+  /* Responsive: on narrow screens stack labels above values */
+  @media(max-width:700px){
+    .main{ grid-template-columns: 1fr; }
+    .labels{ margin-left:0; }
+    .photo{ position:relative; margin-bottom:12px; left:auto; top:auto; }
+    :root{ --label-size:22px; } /* reduce label size on mobile to match screenshot feel */
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    <div class="top-row">
+      <button class="print-btn" onclick="window.print()">Print</button>
+    </div>
+
+    <div class="header">
+      <!-- remove logo if you don't want; keep the <div> blank -->
+      <div class="logo-box"><!-- optional: <img src="logo.png" alt="logo" style="width:100%;height:100%;"> --></div>
+      <div class="titles">
+        <div class="line1">КЫРГЫЗ РЕСПУБЛИКАСЫНЫН ТЫШКЫ ИШТЕР МИНИСТРЛИГИ</div>
+        <div class="line2">MINISTRY OF FOREIGN AFFAIRS OF THE KYRGYZ REPUBLIC</div>
+        <div class="small">Бирдиктүү уруксат/Uniform permit</div>
+      </div>
+    </div>
+
+    <div class="main">
+      <!-- LEFT: large stacked labels + photo -->
+      <div class="left">
+        <div class="photo">
+          <!-- replace photo.jpg with your passport image -->
+          <img src="photo.jpg" alt="photo">
+        </div>
+
+        <div class="labels">
+          <div class="label">Толук аты-жөнү / Full name:</div>
+          <div class="label">Туулган датасы / Date of birth:</div>
+          <div class="label">Жарандыгы / Citizenship:</div>
+          <div class="label">Жол жүрүүчү документинин (паспорттун) номери / Number of Travel document (passport):</div>
+          <div class="label">Жол жүрүүчү документинин түрү / Type of travel document:</div>
+          <div class="label">Жол жүрүүчү документинин берилген датасы / DATE of issue of the travelling document (passport):</div>
+          <div class="label">Жол жүрүүчү документинин бүткөн датасы / Date of expiry of the travelling document (passport):</div>
+          <div class="label">Бирдиктүү документтин мөөнөтү / Validity of uniform permit:</div>
+          <div class="label">Визанын түрү / Type of visa:</div>
+          <div class="label">Визанын колдонулуу мөөнөтү / Validity of visa:</div>
+          <div class="label">Кирүүлөрдүн саны / Number of entries:</div>
+          <div class="label">Жүрүү мөөнөтү / Period of stay(days):</div>
+          <div class="label">Чакыруучу тарап / Invitation party:</div>
+          <div class="label">Чакыруучу тараптын жеке салык номери / Inviting party's individual taxpayer number:</div>
+          <div class="label">Иштөөгө уруксат / The right to work:</div>
+          <div class="label">Берилген датасы / Date of issue:</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: values aligned to rows -->
+      <div class="right">
+        <div class="val"><strong>JAVED MUHAMMAD</strong></div>
+        <div class="val">27-04-1997</div>
+        <div class="val">Pakistan</div>
+        <div class="val">JX8671301</div>
+        <div class="val">Ordinary</div>
+        <div class="val">22-09-2023</div>
+        <div class="val">20-09-2028</div>
+        <div class="val">01-09-2025 - 30-10-2025</div>
+        <div class="val">W-Working visa</div>
+        <div class="val">01-09-2025 - 30-10-2025</div>
+        <div class="val">MULTI ENTRY</div>
+        <div class="val">59</div>
+        <div class="val">Айпери Бакытбековна</div>
+        <div class="val">10604199301677</div>
+        <div class="val">Uniform permit</div>
+        <div class="val">01-09-2025</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Validity period of a visa is generally longer than period of stay. The validity period establishes the first and last dates during which the visa can be used. Period of stay indicates the length of time you have permission to remain in Kyrgyzstan within the validity period of the visa.
+    </div>
+  </div>
+</body>
+</html>
